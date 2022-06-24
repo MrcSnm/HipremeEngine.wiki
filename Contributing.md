@@ -2,7 +2,8 @@
 
 Currently, this project is built for my own improvement on game development understanding. So, I'm not accepting Pull Requests which would kill that purpose.
 
-- Pull Requests are open only for hotfixes
+- Pull Requests for hotfixes
+- Pull Requests for better documentation
 - Issues totally open for everyone
 - Opening an Issue for an enhancement or feature request is also okay.
 
