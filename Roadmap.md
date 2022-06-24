@@ -1,6 +1,14 @@
 # Assets Management
+- Assets management still need to have their interface more standardized, for handling both sync and async loading operations, controlled by both a variable and a version statement (for platforms which does not support threading).
 
-Assets management still need to have their interface more standardized, for handling both sync and async loading operations, controlled by both a variable and a version statement (for platforms which does not support threading).
+# Export FileSystem access to the high level API
+- It's still missing access to FileSystem on the higher level side. This should be fixed.
+
+# Project Generator Retest (Hiper)
+- It should be retested ASAP. Starting and testing a new game/example should be a really easy task to do.
+
+# Add Examples
+- Examples are the best documentation one can get. No examples == no documentation
 
 ## Scene Graph:
 
