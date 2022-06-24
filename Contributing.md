@@ -1,8 +1,10 @@
-# What help is expected
+# What contribution is expected
 
 Currently, this project is built for my own improvement on game development understanding. So, I'm not accepting Pull Requests which would kill that purpose.
 
-That being said, there's still opportunities for Pull Requests Hotfixes.
+- Pull Requests are open only for hotfixes
+- Issues totally open for everyone
+- Opening an Issue for an enhancement or feature request is also okay.
 
 The way I do expect any kind of contribution is through the improve of two partner projects:
 
