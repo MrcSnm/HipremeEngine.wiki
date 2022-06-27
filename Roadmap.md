@@ -4,8 +4,9 @@
 # Export FileSystem access to the high level API
 - It's still missing access to FileSystem on the higher level side. This should be fixed.
 
-# Project Generator Retest (Hiper)
-- It should be retested ASAP. Starting and testing a new game/example should be a really easy task to do.
+# Export TTF Rendering
+- Implement the TTF glyph packing
+- Expose to the DLL API.
 
 # Add Examples
 - Examples are the best documentation one can get. No examples == no documentation
