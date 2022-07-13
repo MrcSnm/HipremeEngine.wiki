@@ -1,3 +1,6 @@
+# Use D advantage (UFCS and Static Extension)
+- Some functions that requires external dependencies such as `loadFromFile` can be implemented as extension and thus reduce dependencies, this should be preferred instead of directly implementing in the classes and requiring even more dependencies.
+
 # Assets Management
 - Assets management still need to have their interface more standardized, for handling both sync and async loading operations, controlled by both a variable and a version statement (for platforms which does not support threading).
 
