@@ -1,4 +1,4 @@
-# TestImmediate Mode rendering
+# Test Immediate Mode rendering
 # Add new assets
 - Some old implementations are not assets compatible, such as texture atlases, sound effects. Some thought will be done over text only files (such as .json, .ini), but its support on asset manager is not planned.
 
