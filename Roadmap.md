@@ -1,14 +1,7 @@
-# Add Immediate Mode rendering
-- There should be options to, without client side objects: draw geometry primitives, draw sprites and text.
+# TestImmediate Mode rendering
+# Add new assets
+- Some old implementations are not assets compatible, such as texture atlases, sound effects. Some thought will be done over text only files (such as .json, .ini), but its support on asset manager is not planned.
 
-# Use D advantage (UFCS and Static Extension)
-- Some functions that requires external dependencies such as `loadFromFile` can be implemented as extension and thus reduce dependencies, this should be preferred instead of directly implementing in the classes and requiring even more dependencies.
-
-# Assets Management
-- Assets management still need to have their interface more standardized, for handling both sync and async loading operations, controlled by both a variable and a version statement (for platforms which does not support threading).
-
-# Export text rendering to scripting
-- Expose to the DLL API.
 
 # Add Examples
 - Examples are the best documentation one can get. No examples == no documentation
