@@ -1,7 +1,4 @@
 # Add Scripting Frontend for loading assets
-- HipFS must try to load files from the scripting "assets" folder
-- DeferrableLoad must be externalized on interfaces
-- Externalize some asset manager functions such as `isLoading`, `loadTexture`, `loadImage`, `loadFont`
 - Frontend for loading spritesheets and atlases.
 
 
