@@ -14,3 +14,6 @@ It has planned support for:
 
 - HTML 5
 - Homebrew game development
+
+## [Getting Started](https://github.com/MrcSnm/HipremeEngine/wiki/Getting-Started)
+- The following link aims into showing to build your first project with HipremeEngine.
