@@ -11,6 +11,8 @@ For using the Scripting API, one need to:
 > The project will be built as a Shared Library (.so on Linux or a .dll on Windows), it will then automatically execute `dub -c script -- YOUR_PROJECT_PATH` to the Hipreme Engine. Which then will load your project as a game.
 3. Code and iterate through your code by pressing F5 on HipremeEngine window, it will recompile and reload your code.
 
+## Getting Realtime Help
+Enter in Hipreme Engine Discord server: [**Hipreme Entertainment**](https://discord.gg/DkGeYwsPXe). Currently, I'm fully dedicated in providing as much support as needed. That way we can make it become better for everyone.
 
 ## Engine Level Coding
 
