@@ -4,7 +4,7 @@ For getting started into using Hipreme Engine, there is 2 ways to do that.
 
 ## Scripting API
 For using the Scripting API, one need to: 
-1. Enter **projects/hiper**, execute `dub` there and choose a folder and a project name. 
+1. Enter **tools/user/hiper**, execute `dub` there and choose a folder and a project name. 
 > Hiper is a project generator for Hipreme Engine. Keep in mind that for executing it, one must set the environment variable HIPREME_ENGINE with the path to the root of Hipreme Engine. 
 >> The project generator will popup a dialog, choose somewhere nice in your PC and enter the project name there. 
 2. Enter this project folder and execute `dub -c run`. 
