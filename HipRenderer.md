@@ -1,4 +1,4 @@
-# HipRenderer - OpenGL ES 2/3, OpenGL 3, Direct3D 11 Abstraction
+# HipRenderer - OpenGL ES 2/3, OpenGL 2/3, Direct3D 11 Abstraction
 
 
 ## Phylosophy
