@@ -9,11 +9,13 @@ Currently, this project supports
 - Linux
 - Android
 - Xbox Series S
+- Browser (WebAssembly)
+- PS Vita (VitaSDK)
 
 It has planned support for:
 
-- HTML 5
-- Homebrew game development
+- MacOSX
+- iOS
 
 ## [Getting Started](https://github.com/MrcSnm/HipremeEngine/wiki/Getting-Started)
 - The following link aims into showing to build your first project with HipremeEngine.
