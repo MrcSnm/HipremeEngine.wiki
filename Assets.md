@@ -69,8 +69,13 @@ __gshared string aGloballyLoadedString;
 
 override void initialize()
 {
-  ///This call is required for assets that aren't `static` or `__gshared`. It will basically only put the assets handle in the member fields.
+  ///This call is required for assets that aren't `static` or `__gshared`. It expands to:
   preload();
+  /*
+  this.bomb     = HipAssetManager.get!IHipTexture("images/bomb.png");
+  this.pop      = HipAssetManager.get!IHipAudioClip("sounds/pop.wav");
+  this.tutorial = HipAssetManager.get!string("texts/gametext.txt");
+  */
 }
 }
 ```
