@@ -1,4 +1,4 @@
-# HipRenderer - OpenGL ES 2/3, OpenGL 2/3, Direct3D 11 Abstraction
+# HipRenderer - WebGL 1, OpenGL ES 2/3, OpenGL 2/3, Direct3D 11 and Metal 2.4 Abstraction
 
 
 ## Phylosophy
@@ -6,6 +6,8 @@
 - HipRenderer was built based on OpenGL 3, as it was the first one to be implemented. That said, most of the nomenclatures are based on known OpenGL jargon.
 
 - Specific Direct3D object wrappers were created later, so, on the OpenGL side it is a do nothing implementation. As a rule of thumb, the abstraction must always cover/prioritize the most specific case.
+
+- Metal was implemented quite later, and after thoughtful sessions implementing it, it was decided that from that point onwards the renderer API would be more resembling to how Metal works, i.e: Less resource binding and more parameter sending based API.
 
 - Not currently thread safe, the class could even be a struct since its purely static.
 
@@ -23,8 +25,7 @@ Can be switched by changing the renderer.conf screen.renderer property:
 
 - GL3
 - D3D11
-
-
+- METAL
 
 ## Using it on a DLL
 When the application does not own the Window, that is, built with the version(dll), it should be started with `HipRenderer.initExternal(HipRendererType)`
@@ -32,34 +33,34 @@ When the application does not own the Window, that is, built with the version(dl
 
 ## HipRenderer object mapping table
 
-| Hipreme Engine | OpenGL | Direct3D |
-|:--------------:|:------:|:--------:|
-| HipFrameBuffer | glFramebuffer/glRenderbuffer | ID3DRenderTargetView/ID3DShaderResourceView |
-| IHipVertexArrayImpl | glVertexArray | ID3D11InputLayout |
-| IHipVertexBufferImpl | glGenBuffer + GL_ARRAY_BUFFER | ID3D11Buffer + D3D11_BIND_VERTEX_BUFFER |
-| IHipIndexBufferImpl | glGenBuffers + GL_ELEMENT_ARRAY_BUFFER | ID3D11Buffer + D3D11_BIND_INDEX_BUFFER |
-| ShaderVariablesLayout | glGenBuffers + GL_UNIFORM_BUFFER | ID3D11Buffer + D3D11_BIND_CONSTANT_BUFFER |
+| Hipreme Engine | OpenGL | Direct3D | Metal |
+|:--------------:|:------:|:--------:| :---: |
+| HipFrameBuffer | glFramebuffer/glRenderbuffer | ID3DRenderTargetView/ID3DShaderResourceView | None |
+| IHipVertexArrayImpl | glVertexArray | ID3D11InputLayout | MTLVertexDescriptor |
+| IHipVertexBufferImpl | glGenBuffer + GL_ARRAY_BUFFER | ID3D11Buffer + D3D11_BIND_VERTEX_BUFFER | MTLBuffer|
+| IHipIndexBufferImpl | glGenBuffers + GL_ELEMENT_ARRAY_BUFFER | ID3D11Buffer + D3D11_BIND_INDEX_BUFFER | MTLBuffer |
+| ShaderVariablesLayout | glGenBuffers + GL_UNIFORM_BUFFER | ID3D11Buffer + D3D11_BIND_CONSTANT_BUFFER | MTLBuffer |
 
-- Please, notice that on Uniform Buffers, HipRenderer was a bit incosistent. There may be some opportunity for refactor. This happened due to Shaders being implemented without the idea of uniform buffers in the beggining.
+- For the OpenGL versions that doesn't support GL_UNIFORM_BUFFER, it uses glUniform* calls.
 
 
 ## HipRendererMode mapping table
 
-| Hipreme Engine | OpenGL | Direct3D |
-|:--------------:|:------:|:--------:|
-|POINT | GL_POINTS | D3D11_PRIMITIVE_TOPOLOGY_POINTLIST |
-|LINE | GL_LINES | D3D11_PRIMITIVE_TOPOLOGY_LINELIST |
-|LINE_STRIP | GL_LINE_STRIP | D3D11_PRIMITIVE_TOPOLOGY_LINESTRIP |
-|TRIANGLES | GL_TRIANGLES | D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST |
-|TRIANGLE_STRIP | GL_TRIANGLE_STRIP | D3D11_PRIMITIVE_TOPOLOGY_TRIANGLESTRIP |
+| Hipreme Engine | OpenGL | Direct3D | Metal |
+|:--------------:|:------:|:--------:| :---: |
+|POINT | GL_POINTS | D3D11_PRIMITIVE_TOPOLOGY_POINTLIST | MTLPrimitiveType.Point |
+|LINE | GL_LINES | D3D11_PRIMITIVE_TOPOLOGY_LINELIST | MTLPrimitiveType.Line |
+|LINE_STRIP | GL_LINE_STRIP | D3D11_PRIMITIVE_TOPOLOGY_LINESTRIP | MTLPrimitiveType.LineStrip |
+|TRIANGLES | GL_TRIANGLES | D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST | MTLPrimitiveType.Triangle |
+|TRIANGLE_STRIP | GL_TRIANGLE_STRIP | D3D11_PRIMITIVE_TOPOLOGY_TRIANGLESTRIP | MTLPrimitiveType.TriangleStrip |
 
 ## TextureWrapMode mapping table
-| Hipreme Engine | OpenGL | Direct3D | Additional info |
-|:--------------:|:------:|:--------:|:---------------:|
-|CLAMP_TO_EDGE | GL_CLAMP_TO_EDGE | D3D11_TEXTURE_ADDRESS_CLAMP | None |
-|REPEAT | GL_REPEAT | D3D11_TEXTURE_ADDRESS_WRAP | None |
-|MIRRORED_REPEAT | GL_MIRRORED_REPEAT| D3D11_TEXTURE_ADDRESS_MIRROR | None |
-|MIRRORED_CLAMP_TO_EDGE | GL_MIRROR_CLAMP_TO_EDGE | D3D11_TEXTURE_ADDRESS_MIRROR_ONCE | Unsopported on GLES |
+| Hipreme Engine | OpenGL | Direct3D | Metal | Additional info |
+|:--------------:|:------:|:--------:|:-----:|:---------------:|
+|CLAMP_TO_EDGE | GL_CLAMP_TO_EDGE | D3D11_TEXTURE_ADDRESS_CLAMP | MTLSamplerAddressMode.ClampToEdge | None |
+|REPEAT | GL_REPEAT | D3D11_TEXTURE_ADDRESS_WRAP | MTLSamplerAddressMode.Repeat | None |
+|MIRRORED_REPEAT | GL_MIRRORED_REPEAT| D3D11_TEXTURE_ADDRESS_MIRROR | MTLSamplerAddressMode.MirrorRepeat | None |
+|MIRRORED_CLAMP_TO_EDGE | GL_MIRROR_CLAMP_TO_EDGE | D3D11_TEXTURE_ADDRESS_MIRROR_ONCE | MTLSamplerAddressMode.ClampToEdge | Unsupported on GLES |
 |CLAMP_TO_BORDER | GL_CLAMP_TO_BORDER | D3D11_TEXTURE_ADDRESS_BORDER | Unsupported on GLES |
 
 
@@ -82,19 +83,33 @@ An example can be found on `HipSpriteBatch`.
 #### How to create and use a shader
 
 ```d
+
+//"Cbuf1" means that if there is a struct/cbuffer, it'll be accessed from that name
+@HipShaderVertexUniform("Cbuf1")
+struct HipSpriteVertexUniform
+{
+    Matrix4 uModel = Matrix4.identity;
+    Matrix4 uView = Matrix4.identity;
+    Matrix4 uProj = Matrix4.identity;
+}
+
+@HipShaderFragmentUniform("Cbuf")
+struct HipSpriteFragmentUniform
+{
+    float[4] uBatchColor = [1,1,1,1];
+    
+    @(ShaderHint.Blackbox | ShaderHint.MaxTextures) 
+    IHipTexture[] uTex;
+}
+
 Shader shader = HipRenderer.newShader(q{vertexShaderSource}, q{fragmentShaderSource});
 
 ///Create a variable layout for the vertex shader 
-//"Cbuf1" means that if there is a struct/cbuffer, it'll be accessed from that name
-shader.addVarLayout(new ShaderVariablesLayout("Cbuf1"), ShaderTypes.VERTEX, ShaderHint.NONE)
-.append("uModel", Matrix4.identity) //Append a variable with name "uModel" and value Matrix4.identity
-.append("uView", Matrix4.identity)
-.append("uProj", Matrix4.identity));
+shader.addVarLayout(ShaderVariablesLayout.from!HipSpriteVertexUniform);
 
 //Now it is possible to set those values
 //Setting variable layout for the fragment shader:
-shader.addVarLayout(new ShaderVariablesLayout("Cbuf", ShaderTypes.FRAGMENT, ShaderHint.NONE)
-    .append("uBatchColor", cast(float[4])[1,1,1,1]));
+shader.addVarLayout(ShaderVariablesLayout.from!HipSpriteFragmentUniform);
 
 //Pretty much the same thing, only ShaderTypes has changed.
 
@@ -117,14 +132,16 @@ shader.sendVars();
 - Using a HipVertexArrayObject:
 
 ```d
-HipVertexArrayObject obj = new HipVertexArrayObject();
-//Define the attributes that this VAO contains:
-with(HipAttributeType)
+
+@HipShaderInputLayout struct HipSpriteVertex
 {
-    obj.appendAttribute(2, FLOAT, float.sizeof, "vPosition") //X, Y
-        .appendAttribute(2, FLOAT, float.sizeof, "vTexST"); //ST
+    Vector3 vPosition = Vector3.zero;
+    HipColorf vColor = HipColorf(0,0,0,0);
+    Vector2 vTexST = Vector2.zero;
+    float vTexID = 0;
 }
-//After that, we defined how the vertex input is formatted. There is helper functions that does exactly that (HipVertexArrayObject.getXY_ST_VAO)
+
+HipVertexArrayObject obj = HipVertexArrayObject.getVAO!HipSpriteVertex;
 //Now, for locking this format, call sendAttributes passing a Shader as an argument:
 obj.bind();
 obj.sendAttributes(shader);
@@ -154,7 +171,7 @@ A mesh is basically a shader + vao wrapper, which can make things easier in the 
 
 ```d
 
-mesh = new Mesh(HipVertexArrayObject.getXYZ_RGBA_ST_TID_VAO(), spriteBatchShader);
+mesh = new Mesh(HipVertexArrayObject.getVAO!HipSpriteVertex(), spriteBatchShader);
 mesh.vao.bind();
 mesh.createVertexBuffer(4, HipBufferUsage.DYNAMIC);
 mesh.createIndexBuffer(6, HipBufferUsage.STATIC);
@@ -177,8 +194,7 @@ else
 {
     shader.bind();
     vao.bind();
-    HipRenderer.setRendererMode(HipRendererMode.TRIANGLES);
-    HipRenderer.drawIndexed(indices.length);
+    HipRenderer.drawIndexed(indices.length, HipRendererMode.TRIANGLES);
 }
 HipRenderer.end();
 ```
