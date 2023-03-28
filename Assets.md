@@ -2,35 +2,16 @@
 
 Currently, the engine supports the following asset types:
 
-- IHipAudioClip
-> Required to play sounds, currently streamed is not supported, its implementation is minimal.
-
-- HipCSV
-> Load your excel file! This will be used to a future implementation on localization.
-
-- HipFontAsset
-> Can be both a `.ttf`, `.otf`, `.bmfont`. The renderer will know how to use.
-
-- Image
-> You'll almost never use that directly.
-
-- HipINI
-> Configuration file, good alternative to JSON.
-
-- HipJSONC
-> JSON with comments, follows almost all the `std.json` syntax.
-
-- HipTexture/IHipTexture
-> What you'll probably be using when dealing using `drawSprite`.
-
-- IHipTextureAtlas
-> You can get a HipTexture from it by using opIndex[], `atlas["frameA"]`, accepts `.atlas`, `.json`, `.txt`(sprite sheet)
-
-- IHipTilemap
-> Accepts both ".tmx" and ".tmj" (Tiled format).
-
-- string
-> Yes you can load strings at runtime! Only `.txt` should be supported though.
+- `IHipAudioClip` -> Required to play sounds, currently streamed is not supported, its implementation is minimal.
+- `HipCSV` -> Load your excel file! This will be used to a future implementation on localization.
+- `HipFontAsset` -> Can be both a `.ttf`, `.otf`, `.bmfont`. The renderer will know how to use.
+- `Image` -> You'll almost never use that directly.
+- `HipINI` -> Configuration file, good alternative to JSON.
+- `HipJSONC` -> JSON with comments, follows almost all the `std.json` syntax.
+- `HipTexture`/`IHipTexture` -> What you'll probably be using when dealing using `drawSprite`.
+- `IHipTextureAtlas` -> You can get a HipTexture from it by using opIndex[], `atlas["frameA"]`, accepts `.atlas`, `.json`, `.txt`(sprite sheet)
+- `IHipTilemap` -> Accepts both ".tmx" and ".tmj" (Tiled format).
+- `string` -> Yes you can load strings at runtime! Only `.txt` should be supported though.
 
 
 ## Loading Strategies
