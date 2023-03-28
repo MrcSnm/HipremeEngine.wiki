@@ -11,10 +11,10 @@ Currently, this project supports
 - Xbox Series S
 - Browser (WebAssembly)
 - PS Vita (VitaSDK)
+- MacOSX
 
 It has planned support for:
 
-- MacOSX
 - iOS
 
 ## [Getting Started](https://github.com/MrcSnm/HipremeEngine/wiki/Getting-Started)
