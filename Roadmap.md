@@ -1,13 +1,28 @@
-# Add Scripting Frontend for loading assets
-- Frontend for loading spritesheets and atlases.
-
-
-# Add new assets
-- Some old implementations are not assets compatible, such as texture atlases, sound effects and animations. Some thought will be done over text only files (such as .json, .ini), but its support on asset manager is not planned.
-
-
 # Add Examples
 - Examples are the best documentation one can get. No examples == no documentation
+
+## Rendering
+- Metal Depth Buffer
+- Sprites alpha based sorting + rendering back to front
+- Metal shadow buffering (when trying to write in a part of the buffer being used and the frame hasn't ended yet, the renderer should reference a different buffer to not overwrite), this feature is automatic on D3D11 and OpenGL.
+
+
+## General
+- Create a build tester for all platforms.
+
+## Android
+- Make update actually use delta time.
+
+## AppleOS
+
+- Make update actually use delta time.
+- Find a way to use threads on asset loading (Problem was mutex wasn't being able to lock).
+- Find a way to put assets on Xcode Project by using a script.
+- DLL Support?
+
+### PSVita
+
+- Make update actually use delta time.
 
 ## Scene Graph:
 
