@@ -61,7 +61,7 @@ When the application does not own the Window, that is, built with the version(dl
 |REPEAT | GL_REPEAT | D3D11_TEXTURE_ADDRESS_WRAP | MTLSamplerAddressMode.Repeat | None |
 |MIRRORED_REPEAT | GL_MIRRORED_REPEAT| D3D11_TEXTURE_ADDRESS_MIRROR | MTLSamplerAddressMode.MirrorRepeat | None |
 |MIRRORED_CLAMP_TO_EDGE | GL_MIRROR_CLAMP_TO_EDGE | D3D11_TEXTURE_ADDRESS_MIRROR_ONCE | MTLSamplerAddressMode.ClampToEdge | Unsupported on GLES |
-|CLAMP_TO_BORDER | GL_CLAMP_TO_BORDER | D3D11_TEXTURE_ADDRESS_BORDER | Unsupported on GLES |
+|CLAMP_TO_BORDER | GL_CLAMP_TO_BORDER | D3D11_TEXTURE_ADDRESS_BORDER | MTLSamplerAddressMode.ClampToBorderColor | Unsupported on GLES |
 
 
 ## Shaders
