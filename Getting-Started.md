@@ -3,7 +3,8 @@ Hipreme Engine is made in the D language. Since building is one of the most comp
 ## Getting the Engine
 1. Go into *Github Releases* and download the build_selector program for your target platform: https://github.com/MrcSnm/HipremeEngine/releases/tag/BuildAssets.v1.0.0
 > The build_selector will automatically get you the D language, Dub, all in the most compatible version with the game engine.
-2. While running the program, simply accept the download of the tools. It will clone the engine repository and also be able to automatically setup the build tools for all platforms. It will setup all the required internal variables to run your game.
+2. While running the program, simply accept the download of the tools and follow the instructions in the program. 
+> The tool will: Get all the development tools for you: Clone the engine repository, setup the internal variables, and also download relevant SDKs when required.
 3. You can start running your game by simply selecting your target platform, the engine comes with a default project called **projects/start_here**, which should show some stuff in your screen when run.
 
 
