@@ -18,10 +18,15 @@ Hipreme Engine is made in the D language. Since building is one of the most comp
 
 - On Windows: Add in dub.json of your project the dependency as one would normally do. After that, you need to setup inside your `dflags-windows-ldc` a new entry with the same name of your dependency, for example, if your dependency is named `util`, you need to add `/WHOLEARCHIVE:util`
 
+## Usage Tutorials:
+
+- [Asset Loading](https://github.com/MrcSnm/HipremeEngine/wiki/Assets#hipassets-and-its-usages)
+
+
 ## Getting Realtime Help
 Enter in Hipreme Engine Discord server: [**Hipreme Entertainment**](https://discord.gg/DkGeYwsPXe). Currently, I'm fully dedicated in providing as much support as needed. That way we can make it become better for everyone.
 
 
-## Engine Level Coding
+### Engine Level Coding
 
 Whenever you just execute `dub` on HipremeEngine, it will automatically open TestScene. If you wish, you can modify that part of the code to use lower level features such as directly controlling Sprite Batches or other things. Keep in mind that doing this is out of scope from HipremeEngine project, the Scripting API should be the default way to code for it.
