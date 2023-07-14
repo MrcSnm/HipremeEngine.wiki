@@ -21,6 +21,7 @@ Hipreme Engine is made in the D language. Since building is one of the most comp
 ## Usage Tutorials:
 
 - [Asset Loading](https://github.com/MrcSnm/HipremeEngine/wiki/Assets#hipassets-and-its-usages)
+- [Do not use std](https://github.com/MrcSnm/HipremeEngine/wiki/Do-not-use-std)
 
 
 ## Getting Realtime Help
