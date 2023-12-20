@@ -12,9 +12,6 @@ Currently, this project supports
 - Browser (WebAssembly)
 - PS Vita (VitaSDK)
 - MacOSX
-
-It has planned support for:
-
 - iOS
 
 # [Getting Started](https://github.com/MrcSnm/HipremeEngine/wiki/Getting-Started)
